@@ -6,6 +6,7 @@ import FileAnalysis from "@/components/file-analysis";
 import FileComparison from "@/components/file-comparison";
 import MCRGenerator from "@/components/mcr-generator";
 import ResultsView from "@/components/results-view";
+import SettingsModal from "@/components/settings-modal";
 import { Download, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -13,6 +14,7 @@ type Tab = 'dashboard' | 'upload' | 'analysis' | 'comparison' | 'generator' | 'r
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const tabTitles: Record<Tab, string> = {
     'dashboard': 'Dashboard',
@@ -72,7 +74,11 @@ export default function Home() {
                 <Download className="w-4 h-4 mr-2" />
                 Exportar
               </Button>
-              <Button size="sm" data-testid="button-settings">
+              <Button 
+                size="sm" 
+                data-testid="button-settings"
+                onClick={() => setSettingsOpen(true)}
+              >
                 <Settings className="w-4 h-4 mr-2" />
                 Configuración
               </Button>
@@ -85,6 +91,9 @@ export default function Home() {
           {renderTabContent()}
         </main>
       </div>
+
+      {/* Settings Modal */}
+      <SettingsModal open={settingsOpen} onOpenChange={setSettingsOpen} />
     </div>
   );
 }

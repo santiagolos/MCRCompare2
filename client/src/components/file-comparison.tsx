@@ -24,8 +24,7 @@ export default function FileComparison() {
 
   const compareMutation = useMutation({
     mutationFn: async ({ fileAId, fileBId }: { fileAId: string; fileBId: string }) => {
-      const response = await apiRequest('POST', '/api/comparisons', { fileAId, fileBId });
-      return response.json();
+      return await apiRequest('POST', '/api/comparisons', { fileAId, fileBId });
     },
     onSuccess: (data) => {
       setComparisonResult(data);

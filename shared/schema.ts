@@ -79,6 +79,11 @@ export const insertComparisonSchema = createInsertSchema(comparisons).pick({
   results: true,
 });
 
+export const compareFilesRequestSchema = createInsertSchema(comparisons).pick({
+  fileAId: true,
+  fileBId: true,
+});
+
 export const insertSystemLogSchema = createInsertSchema(systemLogs).pick({
   action: true,
   details: true,

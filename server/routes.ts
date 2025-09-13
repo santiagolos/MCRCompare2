@@ -2,7 +2,7 @@ import type { Express, Request } from "express";
 import { createServer, type Server } from "http";
 import multer from "multer";
 import { storage } from "./storage";
-import { insertMcrFileSchema, insertComparisonSchema } from "@shared/schema";
+import { insertMcrFileSchema, insertComparisonSchema, compareFilesRequestSchema } from "@shared/schema";
 import { z } from "zod";
 
 // Configure multer for file uploads
@@ -99,7 +99,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/comparisons", async (req: Request & { user?: { id: string; username: string } }, res) => {
     try {
       const userId = req.user!.id;
-      const { fileAId, fileBId } = req.body;
+      const { fileAId, fileBId } = compareFilesRequestSchema.parse(req.body);
       
       const fileA = await storage.getMcrFile(fileAId);
       const fileB = await storage.getMcrFile(fileBId);
@@ -156,6 +156,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         fileSize: Buffer.byteLength(generatedContent, 'utf8'),
         mcrType: template
       });
+
+      // Start processing in background (same as upload flow)
+      processFileAsync(mcrFile.id);
 
       await storage.createSystemLog({
         userId,
